@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>真假新闻大求真</title>
+    <!-- 引入Font Awesome图标库（导航栏需要） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- 引入统一字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+    
+    <style>
+        /* ========== 统一网站基础样式 ========== */
+        /* 全局配色变量（统一莫兰迪色系） */
+        :root {
+          --deep-green: #5f624e;      /* 最深的橄榄绿（主色） */
+          --warm-gray: #b7b397;       /* 暖灰绿（图中中间色） */
+          --cool-gray: #9da6a3;       /* 冷灰蓝（辅助色） */
+          --light-beige: #e4e4dc;     /* 浅米色（背景色） */
+          --pure-white: #fefefd;      /* 纯白（基础色） */
+          --text-dark: #3a3c2e;       /* 深文字色 */
+          --text-light: #fefefd;      /* 浅文字色 */
+          --border-color: #d1d1c9;    /* 边框色 */
+          /* 游戏原有配色（兼容） */
+          --primary-color: #4a6fa5; 
+          --secondary-color: #6b8e6b; 
+          --accent-color: #d4a76a; 
+          --neutral-light: #f5f7fa; 
+          --neutral-dark: #3a3d42; 
+          --error-color: #c75c5c; 
+          --success-color: #5c8a5c; 
+          --border-radius: 12px;
+          --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 全局基础样式 */
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box; 
+          font-family: "Noto Serif SC", serif;
+        }
+
+        /* 页面标头样式（统一配色+优化布局） */
+        .page-header {
+          background-color: var(--deep-green);
+          color: var(--text-light);
+          padding: 2.5rem 1.5rem;
+          text-align: center;
+          margin: 0 0 2rem 0;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+          border-radius: 0 0 12px 12px;
+        }
+        .page-header h1 {
+          margin: 0;
+          font-size: 2.5rem;
+          font-weight: 700;
+          letter-spacing: 2px;
+        }
+        .page-header p {
+          margin: 1rem 0 0 0;
+          font-size: 1.2rem;
+          opacity: 0.9;
+          letter-spacing: 1px;
+        }
+
+        /* 导航栏容器样式（统一布局） */
+        /* 核心导航栏样式 */
+        .nav-header {
+            max-width: 1150px;
+            margin: 0 auto 2rem;
+        }
+        .main-nav {
+          display: flex;
+          gap: 0;
+          background-color: var(--deep-green);
+          border-radius: 10px; 
+          overflow: hidden;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        /* 导航项通用样式 */
+        .nav-item {
+          flex: 1;
+          text-align: center;
+          padding: 18px 10px; 
+          color: var(--text-light);
+          text-decoration: none;
+          font-size: 17px; 
+          transition: all 0.3s ease; 
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+        }
+        /* 鼠标悬停效果 */
+        .nav-item:hover {
+          background-color: #6f725e; /* 深绿加深 */
+          transform: translateY(-2px); 
+        }
+        /* 当前页面高亮样式 */
+        .nav-item.active {
+          background-color: #666953; /* 深绿高亮 */
+          font-weight: 700;
+        }
+        /* 响应式适配：优化小屏比例 */
+        @media (max-width: 768px) {
+          .main-nav {
+            flex-direction: column;
+            border-radius: 8px;
+          }
+          .nav-item {
+            padding: 15px 10px;
+            font-size: 16px;
+            justify-content: center; 
+            padding-left: 0;
+          }
+        }
+
+        /* 全局body样式（统一背景色） */
+        body {
+          background-color: var(--light-beige);
+          color: var(--text-dark);
+          line-height: 1.85;
+          margin: 0;
+          padding: 0 1.5rem;
+        }
+
+        /* 主内容区样式（统一布局+配色） */
+        main {
+          max-width: 1150px;
+          margin: 0 auto 3rem;
+          padding: 2.5rem;
+          line-height: 1.85;
+          background-color: var(--pure-white);
+          border-radius: 15px;
+          box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+          border: 1px solid var(--border-color);
+        }
+
+        /* 页脚样式（统一配色+布局） */
+        footer {
+          text-align:center;
+          padding: 2.5rem 0;
+          background: var(--deep-green);
+          color: var(--text-light);
+          margin-top: 5rem;
+          width: 100%;
+          border-radius: 12px 12px 0 0;
+        }
+        .footer-content {
+          max-width: 1150px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          line-height: 2;
+          font-size: 1.02rem;
+        }
+        .footer-content a {
+          color: var(--cool-gray);
+          text-decoration: none;
+          transition: color 0.3s ease;
+        }
+        .footer-content a:hover {
+          text-decoration: underline;
+          color: var(--light-beige);
+        }
+
+        /* ========== 游戏专属样式（适配统一配色） ========== */
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            min-height: 600px;
+            background-color: var(--pure-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        /* 几何图形装饰 */
+        .decoration {
+            position: absolute;
+            z-index: 0;
+        }
+
+        .circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: rgba(74, 111, 165, 0.07);
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid rgba(107, 142, 107, 0.07);
+        }
+
+        .square {
+            width: 100px;
+            height: 100px;
+            background-color: rgba(212, 167, 106, 0.07);
+            transform: rotate(15deg);
+        }
+
+        .dec-1 {
+            top: 5%;
+            left: 5%;
+        }
+
+        .dec-2 {
+            bottom: 10%;
+            right: 5%;
+        }
+
+        .dec-3 {
+            top: 15%;
+            right: 10%;
+        }
+
+        /* 页面通用样式 */
+        .page {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--deep-green); /* 适配统一主色 */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--deep-green), var(--warm-gray)); /* 适配统一配色 */
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-dark); /* 适配统一文字色 */
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* 起始页样式 */
+        .start-page .game-title {
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: var(--deep-green); /* 适配统一主色 */
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .title-image {
+            width: 100%;
+            max-width: 700px;
+            height: 220px;
+            background: linear-gradient(135deg, var(--deep-green), var(--warm-gray)); /* 适配统一配色 */
+            border-radius: var(--border-radius);
+            margin: 20px 0 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .title-image::before {
+            content: "真假新闻大求真";
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .title-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, var(--deep-green), var(--warm-gray)); /* 适配统一配色 */
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(95, 98, 78, 0.3); /* 适配统一主色阴影 */
+            letter-spacing: 1px;
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(95, 98, 78, 0.4); /* 适配统一主色阴影 */
+        }
+
+        .start-button:active {
+            transform: translateY(1px);
+        }
+
+        .declaration {
+            font-size: 0.85rem;
+            color: #888;
+            text-align: center;
+            margin-top: 20px;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        /* 游戏页样式 */
+        .game-page {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--deep-green), var(--warm-gray)); /* 适配统一配色 */
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .question-counter {
+            font-size: 1.1rem;
+            color: var(--deep-green); /* 适配统一主色 */
+            font-weight: 500;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+
+        .question-content {
+            width: 100%;
+            background-color: var(--light-beige); /* 适配统一背景色 */
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color); /* 适配统一边框色 */
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-dark); /* 适配统一文字色 */
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--pure-white); /* 适配统一白色 */
+            border-radius: 8px;
+            border-left: 5px solid var(--deep-green); /* 适配统一主色 */
+        }
+
+        .question-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color); /* 适配统一边框色 */
+        }
+
+        .question-video {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            margin: 15px 0;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid var(--border-color); /* 适配统一边框色 */
+        }
+
+        .video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .error-parts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .error-part {
+            padding: 12px 20px;
+            background-color: var(--pure-white); /* 适配统一白色 */
+            border: 2px dashed var(--border-color); /* 适配统一边框色 */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .error-part:hover {
+            border-color: var(--accent-color);
+            background-color: rgba(212, 167, 106, 0.05);
+        }
+
+        .error-part.selected {
+            background-color: rgba(195, 92, 92, 0.1);
+            border: 2px solid var(--error-color);
+            color: var(--error-color);
+        }
+
+        .answer-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .answer-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .truth-btn {
+            background-color: rgba(92, 138, 92, 0.1);
+            color: var(--success-color);
+            border: 2px solid var(--success-color);
+        }
+
+        .truth-btn:hover {
+            background-color: rgba(92, 138, 92, 0.2);
+        }
+
+        .truth-btn.selected {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .fake-btn {
+            background-color: rgba(199, 92, 92, 0.1);
+            color: var(--error-color);
+            border: 2px solid var(--error-color);
+        }
+
+        .fake-btn:hover {
+            background-color: rgba(199, 92, 92, 0.2);
+        }
+
+        .fake-btn.selected {
+            background-color: var(--error-color);
+            color: white;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--deep-green), var(--warm-gray)); /* 适配统一配色 */
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            align-self: center;
+            box-shadow: 0 4px 12px rgba(95, 98, 78, 0.2); /* 适配统一主色阴影 */
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(95, 98, 78, 0.3); /* 适配统一主色阴影 */
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* 结算页样式 */
+        .result-page {
+            display: none;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(var(--deep-green) 0% 0%, #e0e0e0 0% 100%); /* 适配统一主色 */
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-circle-inner {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: var(--pure-white); /* 适配统一白色 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--deep-green); /* 适配统一主色 */
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            color: var(--text-dark); /* 适配统一文字色 */
+            margin-top: 5px;
+        }
+
+        .result-message {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 30px 0;
+            color: var(--deep-green); /* 适配统一主色 */
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-detail {
+            font-size: 1.2rem;
+            color: var(--text-dark); /* 适配统一文字色 */
+            margin-bottom: 40px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .restart-button {
+            background: linear-gradient(135deg, var(--deep-green), var(--warm-gray)); /* 适配统一配色 */
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(95, 98, 78, 0.3); /* 适配统一主色阴影 */
+        }
+
+        .restart-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(95, 98, 78, 0.4); /* 适配统一主色阴影 */
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .game-container {
+                min-height: auto;
+            }
+            
+            .page {
+                padding: 25px 20px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .start-page .game-title {
+                font-size: 3rem;
+            }
+            
+            .title-image {
+                height: 150px;
+            }
+            
+            .title-image::before {
+                font-size: 2.5rem;
+            }
+            
+            .answer-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .answer-btn {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .score-circle-inner {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .score-value {
+                font-size: 2.8rem;
+            }
+            
+            /* 统一响应式适配 */
+            main {
+                padding: 1.5rem;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部 -->
+    <div class="page-header">
+        <h1>真假新闻大求真</h1>
+        <p>测试你的新闻鉴别能力，识破虚假信息，成为信息时代的智者</p>
+    </div>
+
+    <!-- 导航栏容器（适配统一布局） -->
+    <div class="nav-header">
+        <nav class="main-nav">
+            <a href="index.html" class="nav-item"><i class="fa fa-home"></i> 首页</a>
+            <a href="news.html" class="nav-item"><i class="fa fa-newspaper-o"></i> 概况介绍</a>
+            <a href="verify.html" class="nav-item"><i class="fa fa-search"></i> 核查教学</a>
+            <a href="game.html" class="nav-item active"><i class="fa fa-gamepad"></i> 游戏时刻</a>
+        </nav>
+    </div>
+
+    <!-- 主内容区 -->
+    <main>
+        <div class="game-container">
+            <!-- 几何图形装饰 -->
+            <div class="decoration circle dec-1"></div>
+            <div class="decoration triangle dec-2"></div>
+            <div class="decoration square dec-3"></div>
+            
+            <!-- 起始页 -->
+            <div class="page start-page" id="startPage">
+                <h1 class="game-title">真假新闻大求真</h1>
+                <div class="title-image"></div>
+                <p class="subtitle">测试你的新闻鉴别能力，识破虚假信息，成为信息时代的智者</p>
+                <button class="start-button" id="startButton">开始游戏</button>
+                <p class="declaration">声明：内容来源于AI技术生成，仅供学习参考，不可在其他场合使用</p>
+            </div>
+            
+            <!-- 游戏页 -->
+            <div class="page game-page" id="gamePage">
+                <h2 class="page-title">新闻鉴别挑战</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-counter" id="questionCounter">第1题 / 共5题</div>
+                
+                <div class="question-content" id="questionContent">
+                    <!-- 题目内容会动态加载 -->
+                </div>
+                
+                <div class="answer-options">
+                    <button class="answer-btn truth-btn" id="truthBtn">真实新闻</button>
+                    <button class="answer-btn fake-btn" id="fakeBtn">虚假新闻</button>
+                </div>
+                
+                <div id="errorPartsContainer" style="display: none;">
+                    <h3 style="margin: 20px 0 10px; color: var(--error-color);">请点击新闻中的错误部分：</h3>
+                    <div class="error-parts" id="errorParts">
+                        <!-- 错误部分会动态加载 -->
+                    </div>
+                </div>
+                
+                <button class="submit-btn" id="submitBtn" disabled>提交答案</button>
+            </div>
+            
+            <!-- 结算页 -->
+            <div class="page result-page" id="resultPage">
+                <h2 class="page-title">游戏结果</h2>
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-circle-inner">
+                        <div class="score-value" id="scoreValue">0</div>
+                        <div class="score-label">得分</div>
+                    </div>
+                </div>
+                <div class="result-message" id="resultMessage"></div>
+                <p class="result-detail" id="resultDetail"></p>
+                <button class="restart-button" id="restartButton">再来一次</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 合并后的页脚 -->
+    <footer>
+        <div class="footer-content">
+            <p>真假新闻鉴别平台 &copy; 2026 版权所有</p>
+            <p>本平台仅用于学习交流，请勿用于商业用途</p>
+            <br>
+    <p>素材来源：</p>
+    <p><a href="https://weibo.com/u/5342220662" target="_blank">应急管理部</a></p>
+    <p><a href="https://www.mps.gov.cn/n9182276/index.html" target="_blank">公安部网安局</a></p>
+    <p><a href="https://www.toutiao.com/c/user/token/CibESRAXiqLU6cuaqI_wqbYXTKePlnq5l25474EeqyrxSeY3eN8DBhpJCjwAAAAAAAAAAAAAT58H77BH9_ax25mJ-8LVeHp90lH-HUx8vxvzmXBnQ1OqyOHNXXAU-GJCQ1PYQo9IpSkQyMT_DRjDxYPqBCIBA-DewSk=/" target="_blank">首都网警</a></p>
+    <p><a href="https://wwwhtbprolcnkihtbprolnet-s.libdb.ucass.edu.cn/" target="_blank">中国知网</a></p>
+    <p><a href="https://cnnic.cn/index.html" target="_blank">中国互联网络信息中心</a></p>
+    <p><a href="https://www.csdn.net/" target="_blank">CSDN社区</a></p>
+    <p><a href="https://www.piyao.org.cn/" target="_blank">互联网联合辟谣平台</a></p>
+    <p>地方网信公众号</p>
+    <p>地方辟谣公众号</p>
+    <br>
+    <p>分工：</p>
+    <p>张涵：数据、视频资料搜集；首页及“概况”“核查”两个子页面的html及全部页面css代码制作；音频生成；网页版面设计</p>
+    <p>张开一：“游戏”子页面所需文字、图片、视频资料素材收集及生成、html代码制作；子页面内容、版面设计</p>    
+    <p>唐雨菡：案例及工具资料搜集；网页全部页面文案撰写；音频生成；主题策划</p>
+    <br>
+    <p>版权所有@张涵 张开一 唐雨菡</p>
+  </div>
+</footer>
+
+    <script>
+        // 游戏数据
+        const gameData = {
+            currentQuestion: 0,
+            score: 0,
+            userAnswers: [],
+            questions: [
+                {
+                    id: 1,
+                    type: 'text',
+                    title: '文字新闻题',
+                    content: '近日，某国际科研团队宣布在深海发现了一种能够分解塑料的细菌，该细菌可在24小时内分解90%的聚乙烯塑料，为解决塑料污染问题提供了新希望。研究已发表于《自然》期刊。',
+                    isFake: true,
+                    errorParts: [
+                        '分解塑料的细菌在24小时内分解90%的聚乙烯塑料',
+                        '研究已发表于《自然》期刊',
+                        '某国际科研团队宣布在深海发现'
+                    ],
+                    correctErrorParts: [0, 1] // 索引0和1是错误部分
+                },
+                {
+                    id: 2,
+                    type: 'text',
+                    title: '文字新闻题',
+                    content: '国家统计局数据显示，2023年我国居民人均可支配收入比上年实际增长6.3%，居民消费价格同比上涨0.2%。就业形势总体稳定，全国城镇调查失业率平均值为5.2%。',
+                    isFake: false,
+                    errorParts: [
+                        '2023年我国居民人均可支配收入比上年实际增长6.3%',
+                        '居民消费价格同比上涨0.2%',
+                        '全国城镇调查失业率平均值为5.2%'
+                    ],
+                    correctErrorParts: []
+                },
+                {
+                    id: 3,
+                    type: 'image',
+                    title: '图片新闻题',
+                    content: '图片内容：一张显示某城市天空出现"七彩祥云"奇观的照片，配文称"百年一遇的天文奇观，预示好运降临"。',
+                    imageUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+                    isFake: true,
+                    errorParts: [
+                        '"七彩祥云"是百年一遇的天文奇观',
+                        '预示好运降临的说法',
+                        '照片拍摄地点和时间不明确'
+                    ],
+                    correctErrorParts: [0, 1] // 索引0和1是错误部分
+                },
+                {
+                    id: 4,
+                    type: 'image',
+                    title: '图片新闻题',
+                    content: '图片内容：一张显示某新型电动汽车充电站的图片，配文"我国已建成全球最大高速公路充电网络，覆盖全国95%以上高速公路服务区"。',
+                    imageUrl: 'https://www.stdaily.com/web/gdxw/pic/2025-10/10/412820_6fab79da-12e0-4a85-9e51-ec4e15571dfccopy.jpg',
+                    isFake: false,
+                     errorParts: [
+                        '我国已建成全球最大高速公路充电网络',
+                        '覆盖全国95%高速公路服务区',
+                        '照片拍摄地点和时间不明确'
+                    ],
+                    correctErrorParts: []
+                },
+                {
+                    id: 5,
+                    type: 'video',
+                    title: '视频新闻题',
+                    content: '视频内容：一段显示某地发生"动物集体异常行为"的视频，配文称"地震前兆，专家预测3日内将发生6级以上地震"。',
+                    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+                    isFake: true,
+                    errorParts: [
+                        '动物行为与地震关联的说法缺乏科学依据',
+                        '专家预测3日内将发生6级以上地震',
+                        '视频来源和拍摄时间不明'
+                    ],
+                    correctErrorParts: [0, 1, 2] // 所有部分都是错误的
+                }
+            ],
+            resultMessages: [
+                { min: 0, max: 39, message: '求一双学过鉴别假新闻的眼睛', detail: '别灰心！假新闻鉴别需要学习和练习。建议多关注权威媒体，学习基本的信息验证方法。' },
+                { min: 40, max: 59, message: '鉴别能力+1+1+1……持续补充中', detail: '你有一定的鉴别意识，但还需要加强。注意核查信息来源，不要轻易相信耸人听闻的内容。' },
+                { min: 60, max: 79, message: '鉴别无止境，同志仍需努力啊', detail: '做得不错！你能识别大部分假新闻，但偶尔还会被迷惑。继续提升信息素养吧！' },
+                { min: 80, max: 99, message: '假新闻品鉴师就是你！', detail: '太棒了！你具有优秀的新闻鉴别能力，能有效识别虚假信息，是朋友圈的信息守护者。' },
+                { min: 100, max: 100, message: '你已经完全学会了辨别！', detail: '完美！你已掌握新闻鉴别的核心技能，能够准确识别各类虚假信息，是真正的信息鉴别专家。' }
+            ]
+        };
+
+        // DOM元素
+        const startPage = document.getElementById('startPage');
+        const gamePage = document.getElementById('gamePage');
+        const resultPage = document.getElementById('resultPage');
+        const startButton = document.getElementById('startButton');
+        const questionCounter = document.getElementById('questionCounter');
+        const questionContent = document.getElementById('questionContent');
+        const progressFill = document.getElementById('progressFill');
+        const truthBtn = document.getElementById('truthBtn');
+        const fakeBtn = document.getElementById('fakeBtn');
+        const errorPartsContainer = document.getElementById('errorPartsContainer');
+        const errorParts = document.getElementById('errorParts');
+        const submitBtn = document.getElementById('submitBtn');
+        const scoreValue = document.getElementById('scoreValue');
+        const scoreCircle = document.getElementById('scoreCircle');
+        const resultMessage = document.getElementById('resultMessage');
+        const resultDetail = document.getElementById('resultDetail');
+        const restartButton = document.getElementById('restartButton');
+
+        // 游戏状态
+        let selectedAnswer = null;
+        let selectedErrorParts = [];
+
+        // 初始化游戏
+        function initGame() {
+            gameData.currentQuestion = 0;
+            gameData.score = 0;
+            gameData.userAnswers = [];
+            selectedAnswer = null;
+            selectedErrorParts = [];
+            
+            // 显示起始页
+            startPage.style.display = 'flex';
+            gamePage.style.display = 'none';
+            resultPage.style.display = 'none';
+            
+            // 重置进度条
+            progressFill.style.width = '0%';
+            
+            // 重置按钮状态
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交答案';
+            
+            // 移除按钮选中状态
+            truthBtn.classList.remove('selected');
+            fakeBtn.classList.remove('selected');
+        }
+
+        // 开始游戏
+        function startGame() {
+            startPage.style.display = 'none';
+            gamePage.style.display = 'flex';
+            loadQuestion();
+        }
+
+        // 加载题目
+        function loadQuestion() {
+            const question = gameData.questions[gameData.currentQuestion];
+            
+            // 更新进度
+            const progress = ((gameData.currentQuestion + 1) / gameData.questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            
+            // 更新题目计数器
+            questionCounter.textContent = `第${gameData.currentQuestion + 1}题 / 共${gameData.questions.length}题`;
+            
+            // 清空错误部分
+            errorParts.innerHTML = '';
+            errorPartsContainer.style.display = 'none';
+            selectedErrorParts = [];
+            
+            // 重置按钮状态
+            truthBtn.classList.remove('selected');
+            fakeBtn.classList.remove('selected');
+            selectedAnswer = null;
+            submitBtn.disabled = true;
+            
+            // 构建题目内容
+            let contentHTML = `<h3 class="question-title">${question.title}</h3>`;
+            
+            if (question.type === 'text') {
+                contentHTML += `<div class="question-text">${question.content}</div>`;
+            } else if (question.type === 'image') {
+                contentHTML += `
+                    <div class="question-text">${question.content}</div>
+                    <img src="${question.imageUrl}" class="question-image">
+                    <p class="declaration" style="margin-top: 10px;"></p>
+                `;
+            } else if (question.type === 'video') {
+                contentHTML += `
+                    <div class="question-text">${question.content}</div>
+                    <div class="question-video">
+                        <video class="video-player" controls>
+                            <source src="${question.videoUrl}" type="video/mp4">
+                            您的浏览器不支持视频播放，请使用现代浏览器如Chrome、Firefox等。
+                        </video>
+                    </div>
+                    <p class="declaration" style="margin-top: 10px;">示例视频，实际游戏中请使用真实新闻视频</p>
+                `;
+            }
+            
+            questionContent.innerHTML = contentHTML;
+            
+            // 如果有错误部分，创建错误部分选项
+            if (question.errorParts && question.errorParts.length > 0) {
+                question.errorParts.forEach((part, index) => {
+                    const partElement = document.createElement('div');
+                    partElement.className = 'error-part';
+                    partElement.textContent = part;
+                    partElement.dataset.index = index;
+                    partElement.addEventListener('click', () => toggleErrorPart(partElement, index));
+                    errorParts.appendChild(partElement);
+                });
+            }
+        }
+
+        // 切换错误部分选择
+        function toggleErrorPart(element, index) {
+            if (selectedErrorParts.includes(index)) {
+                // 取消选择
+                selectedErrorParts = selectedErrorParts.filter(i => i !== index);
+                element.classList.remove('selected');
+            } else {
+                // 选择
+                selectedErrorParts.push(index);
+                element.classList.add('selected');
+            }
+            
+            // 更新提交按钮状态
+            updateSubmitButton();
+        }
+
+        // 选择答案（真/假）
+        truthBtn.addEventListener('click', () => {
+            truthBtn.classList.add('selected');
+            fakeBtn.classList.remove('selected');
+            selectedAnswer = 'truth';
+            
+            // 如果是真实新闻，隐藏错误部分选择
+            errorPartsContainer.style.display = 'none';
+            selectedErrorParts = [];
+            
+            // 更新提交按钮状态
+            updateSubmitButton();
+        });
+
+        fakeBtn.addEventListener('click', () => {
+            fakeBtn.classList.add('selected');
+            truthBtn.classList.remove('selected');
+            selectedAnswer = 'fake';
+            
+            // 如果是虚假新闻，显示错误部分选择
+            const question = gameData.questions[gameData.currentQuestion];
+            if (question.errorParts && question.errorParts.length > 0) {
+                errorPartsContainer.style.display = 'block';
+            }
+            
+            // 更新提交按钮状态
+            updateSubmitButton();
+        });
+
+        // 更新提交按钮状态
+        function updateSubmitButton() {
+            if (!selectedAnswer) {
+                submitBtn.disabled = true;
+                return;
+            }
+            
+            const question = gameData.questions[gameData.currentQuestion];
+            
+            if (selectedAnswer === 'truth') {
+                // 选择"真实新闻"，直接可以提交
+                submitBtn.disabled = false;
+            } else {
+                // 选择"虚假新闻"，需要选择至少一个错误部分
+                submitBtn.disabled = selectedErrorParts.length === 0;
+            }
+        }
+
+        // 提交答案
+        submitBtn.addEventListener('click', submitAnswer);
+
+        function submitAnswer() {
+            if (!selectedAnswer) return;
+            
+            const question = gameData.questions[gameData.currentQuestion];
+            let isCorrect = false;
+            
+            // 检查答案是否正确
+            if (selectedAnswer === 'truth' && !question.isFake) {
+                // 选择"真实新闻"，而新闻确实是真实的
+                isCorrect = true;
+                gameData.score += 20; // 每道题20分
+            } else if (selectedAnswer === 'fake' && question.isFake) {
+                // 选择"虚假新闻"，而新闻确实是虚假的
+                // 检查错误部分选择是否正确
+                const sortedSelected = [...selectedErrorParts].sort((a, b) => a - b);
+                const sortedCorrect = [...question.correctErrorParts].sort((a, b) => a - b);
+                
+                // 简单评分：每选对一个错误部分得5分，全对额外得5分
+                let errorScore = 0;
+                sortedSelected.forEach(index => {
+                    if (sortedCorrect.includes(index)) {
+                        errorScore += 5;
+                    }
+                });
+                
+                // 如果选中的错误部分与正确答案完全一致，额外得5分
+                if (sortedSelected.length === sortedCorrect.length && 
+                    sortedSelected.every((val, idx) => val === sortedCorrect[idx])) {
+                    errorScore += 5;
+                }
+                
+                // 确保不超过20分
+                gameData.score += Math.min(errorScore, 20);
+                isCorrect = errorScore > 0;
+            }
+            
+            // 保存用户答案
+            gameData.userAnswers.push({
+                questionId: question.id,
+                answer: selectedAnswer,
+                errorPartsSelected: [...selectedErrorParts],
+                isCorrect: isCorrect
+            });
+            
+            // 如果有下一题，加载下一题
+            if (gameData.currentQuestion < gameData.questions.length - 1) {
+                gameData.currentQuestion++;
+                setTimeout(loadQuestion, 500);
+            } else {
+                // 否则显示结果页
+                showResult();
+            }
+        }
+
+        // 显示结果
+        function showResult() {
+            gamePage.style.display = 'none';
+            resultPage.style.display = 'flex';
+            
+            // 更新分数
+            scoreValue.textContent = gameData.score;
+            
+            // 更新分数圆环
+            const scorePercentage = gameData.score;
+            scoreCircle.style.background = `conic-gradient(var(--deep-green) 0% ${scorePercentage}%, #e0e0e0 ${scorePercentage}% 100%)`;
+            
+            // 根据分数显示不同消息
+            let messageObj = gameData.resultMessages[0];
+            for (const msg of gameData.resultMessages) {
+                if (gameData.score >= msg.min && gameData.score <= msg.max) {
+                    messageObj = msg;
+                    break;
+                }
+            }
+            
+            resultMessage.textContent = messageObj.message;
+            resultDetail.textContent = messageObj.detail;
+        }
+
+        // 重新开始游戏
+        restartButton.addEventListener('click', initGame);
+
+        // 开始游戏按钮事件
+        startButton.addEventListener('click', startGame);
+
+        // 初始化游戏
+        initGame();
+    </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 修复：添加viewport适配移动端 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 生成假新闻专题</title>
+  <link rel="stylesheet" href="styles.css">
+    <!-- 引入Font Awesome图标库（必须） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- 新增的大标头区域 -->
+  <div class="page-header">
+    <h1>真真假假——AI新闻一点通</h1>
+    <p>警惕虚假信息，守护信息真实性</p>
+  </div>
+
+  <!-- 导航栏：修复header嵌套nav的语义错误，nav应独立 -->
+  <!-- 导航栏容器 -->
+<header><nav class="main-nav">
+        <a href="index.html" class="nav-item"><i class="fa fa-home"></i> 首页</a>
+        <a href="news.html" class="nav-item"><i class="fa fa-newspaper-o"></i> 概况介绍</a>
+        <a href="verify.html" class="nav-item"><i class="fa fa-search"></i> 核查教学</a>
+        <a href="game.html" class="nav-item active"><i class="fa fa-gamepad"></i> 游戏时刻</a>
+      </nav>
+  </header>
+      
+
+
+  <!-- 主内容区 -->
+  <main>
+    <!-- 图片滚动播放区（新增边框容器） -->
+    <div class="carousel-section">
+      <!-- 新增边框容器：包裹轮播图+文字 -->
+      <div class="carousel-border-container">
+        <div class="carousel-container">
+          <!-- 轮播图片容器：修复图片路径中文未转码问题，建议用英文命名 -->
+          <div class="carousel">
+            <img src="./image/pic1.jpg" alt="男明星澳门赌博 AI假新闻" class="carousel-img active">
+            <img src="./image/pic2.jpg" alt="日喀则地震被埋小男孩 AI假新闻" class="carousel-img">
+            <img src="./image/pic3.jpg" alt="兰开斯特铁路受损 AI假新闻" class="carousel-img">
+            <img src="./image/pic4.jpg" alt="沪昆高速车祸 AI假新闻" class="carousel-img">
+          </div>
+          <!-- 轮播文字说明容器 -->
+          <div class="carousel-text-container">
+            <p class="carousel-text active">男明星澳门赌博</p>
+            <p class="carousel-text">日喀则地震被埋小男孩</p>
+            <p class="carousel-text">兰开斯特铁路受损</p>
+            <p class="carousel-text">沪昆高速车祸</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <br><br>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">AI 生成新闻占比</div>
+        <div class="card-value">20%</div>
+        <div class="card-desc"><span class="up">▲ 2020年仅 3.7%</span>，显著增长</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">虚假新闻风险指数</div>
+        <div class="card-value">614+</div>
+        <div class="card-desc"><span class="up">▲</span> 同比增长约 110%</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">全球年影响事件</div>
+        <div class="card-value">12.3万+</div>
+        <div class="card-desc">涉及政治、金融与公共安全</div>
+      </div>
+    </div>
+
+    <!-- 文本介绍区：修复缩进和换行混乱问题 -->
+    <div class="text-section">
+      <p>AI新闻已经日益成为人们日常生活接触信息中必不可少的一部分，大量利用AI技术造假的网络新闻也随之而来。“网站名”旨在帮助用户认识、理解和辨识由AI生成的虚假新闻内容，想了解更多辨别方法或是测测自己的辨别能力吗？快来尝试吧！毕竟，在AI“以假乱真”的时代，练就一双火眼金睛才是王道～</p>
+    </div>
+
+    <!-- 分栏区域：左侧案例 + 右侧辟谣速览 -->
+    <div class="columns-section">
+      <!-- 左侧：经典案例一键查询 -->
+      <div class="column left-column">
+        <div class="column-header">
+          <h3>经典案例一键查询</h3>
+          <a href="#" class="view-more"></a>
+        </div>
+        <ul class="case-list">
+          <li>
+            <a href="https://weibo.com/5342220662/5249235789285787?sourceType=weixin&from=10FC495010&wm=20005_0002&featurecode=newtitle&s_channel=4&s_trans=H8QqpBpYJ%2FKTQU5zYSvaJg%3D%3D_5249235789285787_s&rp_trans=OW5nMEs1c29BeTBTNGtxTThWdTU4ckk1L2VrV0xOOURxTkkyVWpBRTNFT2FQMlVaNGZjU284bERVRUpxRkJlNDUzeGljNWZMc2w0RldOcXMwN1A5MEhzUFU4NVJvZkhiSHVpSExoaWZMeFoxU1BFNU91ci9ZamwwZlpZR0pEcjR4eUxBblRKTWY5cWplYnh5OXF1clRnPT0%3D" target="_blank">
+              2025年度辟谣热点报告
+            </a>
+            <span class="case-date">2025-12-26</span>
+          </li>
+          <li>
+            <a href="https://news.cctv.com/2025/09/12/ARTI3x2VadhmNj6aJnclhJfx250912.shtml" target="_blank">
+              AI编造虚假险情、摆拍传谣等3起网络谣言典型案例公布
+            </a>
+            <span class="case-date">2025-12-23</span>
+          </li>
+          <li>
+            <a href="https://mp.weixin.qq.com/s/cA8nHp0L7rXW22oUoLuVYw" target="_blank">
+              网警破获通过“AI换脸”技术非法入侵计算机信息系统案
+            </a>
+            <span class="case-date">2025-11-28</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 右侧：最新辟谣速览（已添加内容） -->
+      <div class="column right-column">
+        <div class="column-header">
+          <h3>最新辟谣速览</h3>
+          <a href="#" class="view-more"></a>
+        </div>
+        <ul class="case-list">
+          <li>
+            <a href="https://mp.weixin.qq.com/s/ASeFa1PiO0sxQ6TNAvMy9w?scene=1&click_id=31" target="_blank">
+              2025年云南省网络辟谣十大典型案例
+            </a>
+            <span class="case-date">2026-1-15</span>
+          </li>
+          <li>
+            <a href="https://mp.weixin.qq.com/s/T2zIsi-OQsbgfT9ZFjLR6g?scene=1&click_id=34" target="_blank">
+              李某造谣江西瑞金钟某某贪腐获拘留
+            </a>
+            <span class="case-date">2026-1-7</span>
+          </li>
+          <li>
+            <a href="https://mp.weixin.qq.com/s/RU-W2Vt-4y7nrdtGc_Jdfw?scene=1&click_id=35" target="_blank">
+              大黑熊出现在漓江边辟谣
+            </a>
+            <span class="case-date">2026-1-5</span>
+          </li>
+          <li>
+            <a href="https://mp.weixin.qq.com/s/7Ticoje3-zF02qp2HNldlQ?scene=1&click_id=36" target="_blank">
+              隧道塌方、地震两起谣言辟谣
+            </a>
+            <span class="case-date">2025-12-30</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 底部跳转按钮：修改为链接到news.html的子页面（锚点#distinguish） -->
+    <div class="btn-container">
+      <a href="news.html" class="verify-btn">如何分辨</a>
+    </div>
+  </main>
+
+ <footer>
+  <div class="footer-content">
+    <p>素材来源：</p>
+    <p><a href="https://weibo.com/u/5342220662" target="_blank">应急管理部</a></p>
+    <p><a href="https://www.mps.gov.cn/n9182276/index.html" target="_blank">公安部网安局</a></p>
+    <p><a href="https://www.toutiao.com/c/user/token/CibESRAXiqLU6cuaqI_wqbYXTKePlnq5l25474EeqyrxSeY3eN8DBhpJCjwAAAAAAAAAAAAAT58H77BH9_ax25mJ-8LVeHp90lH-HUx8vxvzmXBnQ1OqyOHNXXAU-GJCQ1PYQo9IpSkQyMT_DRjDxYPqBCIBA-DewSk=/" target="_blank">首都网警</a></p>
+    <p><a href="https://wwwhtbprolcnkihtbprolnet-s.libdb.ucass.edu.cn/" target="_blank">中国知网</a></p>
+    <p><a href="https://cnnic.cn/index.html" target="_blank">中国互联网络信息中心</a></p>
+    <p><a href="https://www.csdn.net/" target="_blank">CSDN社区</a></p>
+    <p><a href="https://www.piyao.org.cn/" target="_blank">互联网联合辟谣平台</a></p>
+    <p>地方网信公众号</p>
+    <p>地方辟谣公众号</p>
+    <br>
+    <p>分工：</p>
+    <p>张涵：数据、视频资料搜集；首页及“概况”“核查”两个子页面的html及全部页面css代码制作；音频生成；网页版面设计</p>
+    <p>张开一：“游戏”子页面所需文字、图片、视频资料素材收集及生成、html代码制作；子页面内容、版面设计</p>    
+    <p>唐雨菡：案例及工具资料搜集；网页全部页面文案撰写；音频生成；主题策划</p>
+    <br>
+    <p>版权所有@张涵 张开一 唐雨菡</p>
+  </div>
+</footer>
+
+  <!-- 轮播脚本（同步图片和文字）：修复脚本位置，确保DOM加载完成后执行 -->
+  <script>
+    // 等待DOM加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      let currentIndex = 0;
+      const carouselImgs = document.querySelectorAll('.carousel-img');
+      const carouselTexts = document.querySelectorAll('.carousel-text');
+      const totalItems = carouselImgs.length;
+      
+      // 切换轮播项（图片+文字）
+      function changeCarouselItem() {
+        // 隐藏当前项
+        carouselImgs[currentIndex].classList.remove('active');
+        carouselTexts[currentIndex].classList.remove('active');
+        
+        // 切换到下一项
+        currentIndex = (currentIndex + 1) % totalItems;
+        
+        // 显示新项
+        carouselImgs[currentIndex].classList.add('active');
+        carouselTexts[currentIndex].classList.add('active');
+      }
+
+      // 每3秒切换一次
+      setInterval(changeCarouselItem, 3000);
+    });
+  </script>
+</body>
+</html>

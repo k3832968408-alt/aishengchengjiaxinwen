@@ -1,0 +1,469 @@
+/* 引入字体 */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap");
+
+/* 全局配色变量（统一莫兰迪色系） */
+:root {
+  --deep-green: #5f624e;      /* 最深的橄榄绿（主色） */
+  --warm-gray: #b7b397;       /* 暖灰绿（图中中间色） */
+  --cool-gray: #9da6a3;       /* 冷灰蓝（辅助色） */
+  --light-beige: #e4e4dc;     /* 浅米色（背景色） */
+  --pure-white: #fefefd;      /* 纯白（基础色） */
+  --text-dark: #3a3c2e;       /* 深文字色 */
+  --text-light: #fefefd;      /* 浅文字色 */
+  --border-color: #d1d1c9;    /* 边框色 */
+}
+
+/* 全局基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+  font-family: "Noto Serif SC", serif;
+}
+
+/* 页面标头样式（统一配色+优化布局） */
+.page-header {
+  background-color: var(--deep-green);
+  color: var(--text-light);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  margin: 0 0 2rem 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  border-radius: 0 0 12px 12px;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.page-header p {
+  margin: 1rem 0 0 0;
+  font-size: 1.2rem;
+  opacity: 0.9;
+  letter-spacing: 1px;
+}
+
+/* 导航栏容器样式（统一布局） */
+/* 核心导航栏样式 */
+.main-nav {
+  display: flex;
+  gap: 0;
+  background-color: var(--deep-green);
+  border-radius: 10px; 
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+/* 导航项通用样式 */
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 18px 10px; 
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 17px; 
+  transition: all 0.3s ease; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+/* 鼠标悬停效果 */
+.nav-item:hover {
+  background-color: #6f725e; /* 深绿加深 */
+  transform: translateY(-2px); 
+}
+/* 当前页面高亮样式 */
+.nav-item, 
+.main-nav a[href="index1.html"] {
+  background-color: #666953; /* 深绿高亮 */
+  font-weight: 700;
+}
+/* 响应式适配：优化小屏比例 */
+@media (max-width: 768px) {
+  .main-nav {
+    flex-direction: column;
+    border-radius: 8px;
+  }
+  .nav-item {
+    padding: 15px 10px;
+    font-size: 16px;
+    justify-content: center; 
+    padding-left: 0;
+  }
+}
+
+/* 全局body样式（统一背景色） */
+body {
+  background-color: var(--light-beige);
+  color: var(--text-dark);
+  line-height: 1.85;
+  margin: 0;
+  padding: 0 1.5rem;
+}
+
+/* header基础样式（统一配色） */
+header {
+  background: var(--light-beige);
+  color: var(--text-dark);
+  padding: 20px 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 1.5rem 0;
+}
+
+/* 主内容区样式（统一布局+配色） */
+main {
+  max-width: 1150px;
+  margin: 0 auto 3rem;
+  padding: 2.5rem;
+  line-height: 1.85;
+  background-color: var(--pure-white);
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-color);
+}
+
+/* 顶部大标题（核查教学）- 统一配色 */
+.main-title {
+  font-size: 2rem; /* 修正原错误的10rem */
+  font-weight: 700;
+  color: var(--deep-green);
+  text-align: center;
+  margin: 0 0 2rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--deep-green);
+  letter-spacing: 1px;
+}
+
+/* 音视频容器样式（保留居中，统一配色） */
+.media-container {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background-color: var(--light-beige);
+  border-radius: 12px;
+  text-align: center;
+  max-width: 800px;
+  border: 1px solid var(--border-color);
+}
+.video-container, .audio-container {
+  margin: 1rem auto;
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+audio {
+  margin: 0 auto;
+  display: block;
+  max-width: 700px;
+  width: 100%;
+}
+video {
+  border-radius: 8px;
+  margin: 0.5rem auto 0;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 来源标注样式 - 统一配色 */
+.source-info {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  margin: 0 auto 1.5rem;
+  text-align: center;
+  display: block;
+  font-style: italic;
+  max-width: 800px;
+  opacity: 0.8;
+}
+
+/* 正文排版：统一风格 */
+.content-paragraphs {
+  margin: 1.5rem auto;
+  max-width: 900px;
+  width: 100%;
+}
+.content-paragraphs p {
+  text-indent: 2em;
+  text-align: left;
+  margin: 1.2rem 0;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-dark);
+}
+
+/* 小标题（AI图片/文本/视频）- 统一配色 */
+.sub-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--deep-green);
+  margin: 2rem auto 1rem;
+  max-width: 900px;
+  padding-left: 0.5rem;
+  border-left: 4px solid var(--warm-gray);
+  letter-spacing: 1px;
+}
+
+/* 分栏区域整体样式（统一布局+配色） */
+.columns-section {
+  display: flex;
+  gap: 2.5rem;
+  margin: 3rem auto;
+  max-width: 1050px;
+  padding: 0 1rem;
+  flex-wrap: wrap;
+}
+/* 左右分栏通用样式（统一配色） */
+.column {
+  flex: 1;
+  min-width: 400px;
+  background-color: var(--light-beige);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-color);
+}
+/* 分栏标题栏样式（统一配色） */
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--deep-green); /* 左侧标题栏统一深绿 */
+  color: var(--text-light);
+  padding: 1rem 1.2rem;
+  border-radius: 8px 8px 0 0;
+  margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+}
+.right-column .column-header {
+  background-color: var(--cool-gray); /* 右侧标题栏统一冷灰蓝 */
+  color: var(--text-dark);
+}
+/* 查看更多链接样式（统一配色） */
+.view-more {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+.right-column .view-more {
+  color: var(--text-dark);
+}
+.view-more:hover {
+  text-decoration: underline;
+  color: var(--light-beige);
+}
+.right-column .view-more:hover {
+  color: var(--deep-green);
+}
+
+/* 左侧案例列表样式（统一配色） */
+.case-list {
+  list-style: none;
+  padding: 0;
+}
+.case-list li {
+  margin: 1.2rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.case-list li:last-child {
+  border-bottom: none;
+}
+.case-list a {
+  color: var(--deep-green);
+  text-decoration: none;
+  line-height: 1.7;
+  font-size: 1.02rem;
+  transition: color 0.3s ease;
+}
+.case-list a:hover {
+  text-decoration: underline;
+  color: #6f725e;
+}
+.case-date {
+  display: block;
+  text-align: right;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* 右侧空内容样式（统一配色） */
+.empty-content {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+/* 核心：列表样式优化 - 统一风格 */
+.check-list {
+  list-style-position: inside;
+  margin: 1.5rem auto;
+  max-width: 900px;
+  padding-left: 1rem;
+  text-align: left;
+}
+.check-list li {
+  margin: 1rem 0;
+  line-height: 1.8;
+  padding-left: 0.5rem;
+  font-size: 1.02rem;
+  color: var(--text-dark);
+}
+/* 子列表样式 */
+.check-list.sub-list {
+  margin-left: 2em;
+  list-style-type: decimal;
+}
+
+/* 核查工具板块（统一布局） */
+.tools-section {
+  margin: 3rem auto 2rem;
+  max-width: 900px;
+}
+.tools-title, .platforms-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 1.8rem 0 1.2rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* 表格样式优化（统一配色+布局） */
+.table-container {
+  margin: 2rem 0;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+}
+.check-tool-table {
+  border-collapse: collapse;
+  width: 90%;
+  background-color: var(--pure-white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: 0.95rem;
+}
+.check-tool-table th {
+  background-color: var(--deep-green);
+  color: var(--text-light);
+  font-weight: 700;
+  padding: 12px 8px;
+  text-align: left;
+}
+.check-tool-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  color: var(--text-dark);
+}
+.check-tool-table tr:hover {
+  background-color: var(--light-beige);
+}
+.check-tool-table a {
+  color: var(--deep-green);
+  text-decoration: none;
+}
+.check-tool-table a:hover {
+  text-decoration: underline;
+}
+
+/* 国内辟谣平台 - 统一配色+布局 */
+.domestic-platforms {
+  margin: 3rem auto;
+  max-width: 900px;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background-color: var(--light-beige);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* 底部按钮容器（统一配色+样式） */
+.btn-container {
+  margin: 3.5rem 0 1.5rem 0;
+  text-align: center;
+}
+.verify-btn {
+  font-size: 1.5rem;
+  padding: 1.2rem 3rem;
+  background-color: var(--deep-green);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  color: var(--text-light);
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgba(95, 98, 78, 0.2);
+}
+.verify-btn:hover {
+  background-color: #6f725e;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(95, 98, 78, 0.3);
+}
+
+/* 页脚样式（统一配色+布局） */
+footer {
+  text-align:center;
+  padding: 2.5rem 0;
+  background: var(--deep-green);
+  color: var(--text-light);
+  margin-top: 5rem;
+  width: 100%;
+  border-radius: 12px 12px 0 0;
+}
+.footer-content {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  line-height: 2;
+  font-size: 1.02rem;
+}
+.footer-content a {
+  color: var(--cool-gray);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-content a:hover {
+  text-decoration: underline;
+  color: var(--light-beige);
+}
+
+/* 响应式适配（统一规则） */
+@media (max-width: 900px) {
+  .columns-section {
+    gap: 1.5rem;
+  }
+  .column {
+    min-width: 100%;
+  }
+  main {
+    padding: 1.5rem;
+  }
+  .check-tool-table {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+  .verify-btn {
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+  }
+  .main-title {
+    font-size: 1.6rem;
+  }
+}

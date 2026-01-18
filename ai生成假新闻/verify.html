@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>核查假新闻的原理与资源</title>
+  <!-- 链接统一的莫兰迪色系CSS文件 -->
+  <link rel="stylesheet" href="styles part.css">
+  <!-- 仅保留一个Font Awesome引入，避免冲突 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+  <!-- 页面标头（统一类名） -->
+  <div class="page-header">
+    <h1>真真假假——AI新闻一点通</h1>
+    <p>警惕虚假信息，守护信息真实性</p>
+  </div>
+
+  <!-- 导航栏容器（适配统一布局） -->
+  <div class="nav-header">
+    <nav class="main-nav">
+      <a href="index.html" class="nav-item"><i class="fa fa-home"></i> 首页</a>
+      <a href="news.html" class="nav-item"><i class="fa fa-newspaper-o"></i> 概况介绍</a>
+      <a href="verify.html" class="nav-item active"><i class="fa fa-search"></i> 核查教学</a>
+      <a href="game.html" class="nav-item"><i class="fa fa-gamepad"></i> 游戏时刻</a>
+    </nav>
+  </div>
+
+  <!-- 主内容区（统一类名和结构） -->
+  <main>
+    <!-- 顶部大标题（适配统一样式） -->
+    <h1 class="main-title">核查教学</h1>
+
+   <!-- 视频容器（保留原有统一媒体容器样式） -->
+<div class="media-container">
+  <div class="video-container">
+    <p><strong>AI鉴别方法讲解视频：</strong></p>
+    <!-- 修改为网页链接形式播放视频 -->
+    <a href="https://www.bilibili.com/opus/721982976132382745" target="_blank" 
+       style="display: inline-flex; align-items: center; padding: 10px 20px; 
+              background-color: #00a1d6; color: white; text-decoration: none; 
+              border-radius: 5px; font-size: 16px;">
+      <i class="fa fa-play-circle" style="margin-right: 8px;"></i> 点击播放AI鉴别方法讲解视频
+    </a>
+    <!-- 可选：添加视频封面图+链接，更贴近原视频播放的视觉效果 -->
+    <div style="margin-top: 10px; border: 1px solid #eee; display: inline-block;">
+      <a href="https://www.bilibili.com/opus/721982976132382745" target="_blank">
+        <img src="./image/fengmian.jpg" 
+             alt="AI鉴别方法讲解视频封面" 
+             style="width: 100%; max-width: 600px; height: auto; display: block;">
+        <div style="padding: 8px; text-align: center; background-color: #f9f9f9;">
+          <span style="color: #666;">点击封面播放视频</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+    <!-- 来源标注（统一类名） -->
+    <span class="source-info">视频来源：b站up主 我是EyeOpener    文字来源：首都网警</span>
+
+    <!-- 正文内容（适配统一样式） -->
+    <div class="content-paragraphs">
+      <p>当前，人工智能生成的假新闻层出不穷，想要精准识别并避免被误导，可以针对不同信息类型采取以下方法。</p>
+
+      <!-- AI图片鉴别 -->
+      <h2 class="sub-title">AI图片</h2>
+      <ol class="check-list">
+        <li>光线是否存在矛盾：真实图像光线自然，AI图像则常常存在光线矛盾，如人物与背景光线方向不符。</li>
+        <li>像素是否存在断层:放大图像边缘，真实图像过渡平滑，AI图像可能出现像素断层、锯齿等情况。</li>
+        <li>事物存在是否合理：真实图片中出现的事物往往有一定的逻辑，AI则可能存在毫不相干的东西，或某一东西以不符合常识的情况存在，如右手小拇指比大拇指短粗。</li>
+        <li>反向搜索:利用各类识图工具等上传图像，若显示图片源自或疑似AI绘图平台生成，那就是虚假图像。</li>
+      </ol>
+
+      <!-- AI文本鉴别 -->
+      <h2 class="sub-title">AI文本</h2>
+      <ol class="check-list">
+        <li>细节是否模糊:真实文本细节丰富，AI文本描述则通常较为笼统，如“昨天某时发生某事”，没有具体地点、人物等。</li>
+        <li>逻辑是否断裂:真实文本往往存在连贯逻辑，AI文本则较为逃脱，容易出现逻辑断裂，像“事件发生，某人立刻采取行动”却无因果衔接。</li>
+        <li>是否具有重复语病:AI生成的文本容易出现重复的语病，文本中出现连续相同的表述或用词不当，则有可能是AI生成。</li>
+        <li>反向搜索：遇到不确定文本，善用官方辟谣平台查询，看看是否已经辟谣。</li>
+      </ol>
+
+      <!-- AI视频鉴别 -->
+      <h2 class="sub-title">AI视频</h2>
+      <ol class="check-list">
+        <li><strong>图像</strong>
+          <ol class="check-list sub-list">
+            <li>主体是否稳定：真实的视频主体在不同角度细节保持一致，AI生成的物体则易在镜头移动时产生变化感，变了模样，边缘也会有所模糊。</li>
+            <li>光线和像素等方面可以根据截图参考AI图像辨别方法。</li>
+          </ol>
+        </li>
+        <li><strong>音频</strong>
+          <ol class="check-list sub-list">
+            <li>波形是否存在杂质:真实语音波形自然带呼吸，波形不完全规律，AI语音机械平直、尾音常“戛然而止”</li>
+            <li>转文字找漏洞:用各类专业工具转文本，AI语音易现字词错漏，如“停课”变“停棵”，语句不通的就是AI生成的音频。</li>
+            <li>语气是否有起伏:真人说话有情感起伏，两句话之间会有一定语音粘连，AI语气生硬单一，每句话都像单独一句，仔细听可以听出分别。</li>
+          </ol>
+        </li>
+      </ol>
+
+      <p>此外，还可以根据获取信息关键词去网上搜索，看看是否为过去发生过的事件重新组装拼接而成。</p>
+    </div>
+
+    <!-- 核查工具板块（适配统一样式） -->
+    <div class="tools-section">
+      <h3 class="tools-title">核查工具推荐：</h3>
+
+      <!-- 工具表格（适配统一样式） -->
+      <div class="table-container">
+        <table class="check-tool-table">
+          <thead>
+            <tr>
+              <th>核查工具</th>
+              <th>主要用途</th>
+              <th>链接</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The Insider</td>
+              <td>事实核查</td>
+              <td><a href="https://cn.theinsider.com" target="_blank">cn.theinsider.com</a></td>
+              <td>需科学上网，不稳定</td>
+            </tr>
+            <tr>
+              <td>FactCheck.org</td>
+              <td>国际已核查资源汇总</td>
+              <td><a href="https://www.factcheck.org" target="_blank">https://www.factcheck.org/</a></td>
+              <td>稳定，国内网络可顺畅使用</td>
+            </tr>
+            <tr>
+              <td>Snopes</td>
+              <td>事实核查</td>
+              <td><a href="https://www.snopes.com" target="_blank">www.snopes.com</a></td>
+              <td>需科学上网</td>
+            </tr>
+            <tr>
+              <td>NPR</td>
+              <td>事实核查</td>
+              <td><a href="http://www.npr.org/sections/politics-fact-check" target="_blank">http://www.npr.org/sections/politics-fact-check</a></td>
+              <td>稳定，国内网络可顺畅使用</td>
+            </tr>
+            <tr>
+              <td>PolitiFact</td>
+              <td>政治事实核查</td>
+              <td><a href="http://www.politifact.com/" target="_blank">http://www.politifact.com/</a></td>
+              <td>稳定，国内网络可顺畅使用</td>
+            </tr>
+            <tr>
+              <td>Google反向图片搜索</td>
+              <td>检查图片来源</td>
+              <td><a href="https://images.google.com" target="_blank">images.google.com</a></td>
+              <td>需科学上网</td>
+            </tr>
+            <tr>
+              <td>Hive Moderation</td>
+              <td>分析图片源于各大AI软件生成可能性</td>
+              <td><a href="http://hivemoderation.com/ai-generated-content-detection" target="_blank">http://hivemoderation.com/ai-generated-content-detection</a></td>
+              <td>稳定，国内网络可顺畅使用</td>
+            </tr>
+            <tr>
+              <td>InVID</td>
+              <td>视频关键帧反搜</td>
+              <td><a href="https://www.invid-project.eu/" target="_blank">https://www.invid-project.eu/</a></td>
+              <td>需科学上网</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 国内辟谣平台（适配统一样式） -->
+      <div class="domestic-platforms">
+        <h3 class="platforms-title">国内辟谣与AI假新闻辨别教学平台：</h3>
+        <p>公安局网安局公众号、首都网警公众号</p>
+      </div>
+    </div>
+
+    <!-- 底部跳转按钮（适配统一样式） -->
+    <div class="btn-container">
+      <a href="game.html" class="verify-btn">检验核查学习成果的时刻到了！</a>
+    </div>
+  </main>
+
+  <!-- 页脚（适配统一样式） -->
+  <footer>
+  <div class="footer-content">
+    <p>素材来源：</p>
+    <p><a href="https://weibo.com/u/5342220662" target="_blank">应急管理部</a></p>
+    <p><a href="https://www.mps.gov.cn/n9182276/index.html" target="_blank">公安部网安局</a></p>
+    <p><a href="https://www.toutiao.com/c/user/token/CibESRAXiqLU6cuaqI_wqbYXTKePlnq5l25474EeqyrxSeY3eN8DBhpJCjwAAAAAAAAAAAAAT58H77BH9_ax25mJ-8LVeHp90lH-HUx8vxvzmXBnQ1OqyOHNXXAU-GJCQ1PYQo9IpSkQyMT_DRjDxYPqBCIBA-DewSk=/" target="_blank">首都网警</a></p>
+    <p><a href="https://wwwhtbprolcnkihtbprolnet-s.libdb.ucass.edu.cn/" target="_blank">中国知网</a></p>
+    <p><a href="https://cnnic.cn/index.html" target="_blank">中国互联网络信息中心</a></p>
+    <p><a href="https://www.csdn.net/" target="_blank">CSDN社区</a></p>
+    <p><a href="https://www.piyao.org.cn/" target="_blank">互联网联合辟谣平台</a></p>
+    <p>地方网信公众号</p>
+    <p>地方辟谣公众号</p>
+    <br>
+   <p>分工：</p>
+    <p>张涵：数据、视频资料搜集；首页及“概况”“核查”两个子页面的html及全部页面css代码制作；音频生成；网页版面设计</p>
+    <p>张开一：“游戏”子页面所需文字、图片、视频资料素材收集及生成、html代码制作；子页面内容、版面设计</p>    
+    <p>唐雨菡：案例及工具资料搜集；网页全部页面文案撰写；音频生成；主题策划</p>
+    <br>
+    <p>版权所有@张涵 张开一 唐雨菡</p>
+  </div>
+</footer>
+
+</body>
+</html>

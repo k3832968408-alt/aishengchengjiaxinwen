@@ -1,0 +1,599 @@
+/* 引入字体 */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap");
+
+/* 全局配色变量（替换为图中配色） */
+:root {
+  --deep-green: #5f624e;      /* 最深的橄榄绿（图中最深色） */
+  --warm-gray: #b7b397;       /* 暖灰绿（图中中间色） */
+  --cool-gray: #9da6a3;       /* 冷灰蓝（图中偏蓝灰色） */
+  --light-beige: #e4e4dc;     /* 浅米色（图中最浅背景色） */
+  --pure-white: #fefefd;      /* 纯白（基础色） */
+  --text-dark: #3a3c2e;       /* 深文字色 */
+  --text-light: #fefefd;      /* 浅文字色 */
+  --border-color: #d1d1c9;    /* 边框色（浅米色加深） */
+}
+
+/* 全局基础样式 */
+* {
+  box-sizing: border-box; 
+  font-family: "Noto Serif SC", serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* 页面标头样式 */
+.page-header {
+  background-color: var(--deep-green);
+  color: var(--text-light);
+  padding: 2.5rem 1.5rem; 
+  text-align: center;
+  margin: 0 0 2rem 0; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  border-radius: 0 0 12px 12px; 
+}
+.page-header h1 {
+  margin: 0;
+  font-size: 2.5rem; 
+  font-weight: 700;
+  letter-spacing: 2px; 
+}
+.page-header p {
+  margin: 1rem 0 0 0;
+  font-size: 1.2rem;
+  opacity: 0.9;
+  letter-spacing: 1px;
+}
+
+/* 导航栏容器样式 */
+.nav-header {
+  width: 100%;
+  max-width: 1100px; 
+  margin: 0 auto 2rem; 
+  padding: 0;
+}
+/* 核心导航栏样式 */
+.main-nav {
+  display: flex;
+  gap: 0;
+  background-color: var(--deep-green);
+  border-radius: 10px; 
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+/* 导航项通用样式 */
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 18px 10px; 
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 17px; 
+  transition: all 0.3s ease; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+/* 鼠标悬停效果 */
+.nav-item:hover {
+  background-color: #6f725e; /* 深绿加深 */
+  transform: translateY(-2px); 
+}
+/* 当前页面高亮样式 */
+.nav-item, 
+.main-nav a[href="index1.html"] {
+  background-color: #666953; /* 深绿高亮 */
+  font-weight: 700;
+}
+/* 响应式适配：优化小屏比例 */
+@media (max-width: 768px) {
+  .main-nav {
+    flex-direction: column;
+    border-radius: 8px;
+  }
+  .nav-item {
+    padding: 15px 10px;
+    font-size: 16px;
+    justify-content: center; 
+    padding-left: 0;
+  }
+}
+
+/* 全局body样式 */
+body {
+  background-color: var(--light-beige);
+  color: var(--text-dark);
+  line-height: 1.85; 
+  margin: 0;
+  padding: 0 1.5rem; 
+}
+
+/* 左对齐样式 */
+.left-align {
+  text-align: left;
+}
+
+/* header基础样式 */
+header {
+  background: var(--light-beige);
+  color: var(--text-dark);
+  padding: 20px 0; 
+  font-size: 1.8rem; 
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 1.5rem 0;
+}
+
+/* 表格与分栏间文字部分 */
+.text-section {
+  margin: 2.5rem auto; 
+  max-width: 950px; 
+  width: 100%;
+  padding: 0 1rem;
+}
+.text-section p {
+  text-indent: 2em;
+  text-align: left;
+  margin: 1.2rem 0; 
+  font-size: 1.05rem; 
+  line-height: 1.9;
+}
+
+/* 首页特有 - 卡片样式（实现渐变色效果） */
+.cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px; 
+  margin: 35px auto;
+  max-width: 650px; 
+}
+.card {
+  border-radius: 15px; 
+  padding: 25px;
+  width: 100%;
+  max-width: 550px; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08); 
+  transition: transform 0.3s ease;
+  border: 2px solid var(--border-color);
+}
+.card:hover {
+  transform: translateY(-5px); 
+}
+.card-title {
+  font-size: 16px;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+.card-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--deep-green);
+  letter-spacing: 1px;
+}
+.card-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text-dark);
+  line-height: 1.7;
+}
+.up {
+  color: var(--deep-green);
+  font-weight: 600;
+}
+/* 卡片渐变色：从浅到深 */
+.card:nth-child(1) {
+  background: linear-gradient(180deg, var(--pure-white) 0%, var(--light-beige) 100%);
+}
+.card:nth-child(2) {
+  background-color: var(--warm-gray); /* 第二张卡片使用图中的颜色 */
+}
+.card:nth-child(3) {
+  background: linear-gradient(180deg, var(--warm-gray) 0%, var(--deep-green) 100%);
+  color: var(--text-light);
+}
+.card:nth-child(3) .card-title,
+.card:nth-child(3) .card-desc {
+  color: var(--text-light);
+}
+
+/* 主内容区样式 */
+main {
+  padding: 2.5rem; 
+  background-color: var(--pure-white);
+  margin: 0 auto 3rem; 
+  max-width: 1150px; 
+  border-radius: 15px; 
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-color); 
+}
+
+/* 图片样式 */
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px; 
+}
+
+/* 轮播图样式 */
+.carousel-section {
+  margin: 3rem auto; 
+  text-align: center;
+  max-width: 950px; 
+}
+/* 轮播边框容器 */
+.carousel-border-container {
+  border: 3px solid var(--deep-green);
+  border-radius: 15px;
+  padding: 1.5rem; 
+  background-color: var(--light-beige);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  margin-bottom: 1rem;
+}
+.carousel-container {
+  width: 100%;
+  height: 520px; 
+  margin: 0 auto;
+  position: relative;
+}
+.carousel {
+  width: 100%;
+  height: 480px; 
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+/* 轮播图片样式优化 */
+.carousel-img {
+  display: none;
+  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.carousel-img.active {
+  display: block;
+}
+/* 轮播文字样式 */
+.carousel-text-container {
+  margin-top: 2rem; 
+  padding: 0 1.5rem;
+}
+.carousel-text {
+  display: none;
+  font-size: 19px; 
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0.8rem 0;
+  line-height: 1.9;
+}
+.carousel-text.active {
+  display: block;
+}
+
+/* 表格容器样式 */
+.table-container {
+  margin-top: 25px;
+  width: 100%;
+}
+
+/* 表格通用样式 + 渐变色（三个表格由浅到深） */
+/* 第一个表格：浅米→暖灰渐变（最浅） */
+table.table-1 {
+  border-collapse: collapse;
+  width: 70%; 
+  margin: 3rem auto;
+  border-radius: 8px; 
+  overflow: hidden; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: linear-gradient(180deg, var(--light-beige) 0%, rgba(183, 179, 151, 0.2) 100%);
+}
+/* 第二个表格：指定暖灰（#b7b397） */
+table.table-2 {
+  border-collapse: collapse;
+  width: 70%; 
+  margin: 3rem auto;
+  border-radius: 8px; 
+  overflow: hidden; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background-color: var(--warm-gray);
+}
+/* 第三个表格：暖灰→深绿渐变（最深） */
+table.table-3 {
+  border-collapse: collapse;
+  width: 70%; 
+  margin: 3rem auto;
+  border-radius: 8px; 
+  overflow: hidden; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: linear-gradient(180deg, var(--warm-gray) 0%, rgba(95, 98, 78, 0.3) 100%);
+}
+
+/* 表格单元格样式 */
+table th, table td {
+  padding: 12px 10px; 
+  text-align: left;
+  border: 1px solid var(--border-color);
+}
+/* 第一个表格文字色 */
+.table-1 th {
+  background-color: rgba(183, 179, 151, 0.3);
+  color: var(--text-dark);
+}
+.table-1 td {
+  background-color: rgba(228, 228, 220, 0.5);
+  color: var(--text-dark);
+}
+/* 第二个表格文字色（指定暖灰背景） */
+.table-2 th {
+  background-color: rgba(95, 98, 78, 0.2);
+  color: var(--text-light);
+}
+.table-2 td {
+  background-color: rgba(228, 228, 220, 0.3);
+  color: var(--text-dark);
+}
+/* 第三个表格文字色 */
+.table-3 th {
+  background-color: rgba(95, 98, 78, 0.4);
+  color: var(--text-light);
+}
+.table-3 td {
+  background-color: rgba(183, 179, 151, 0.4);
+  color: var(--text-light);
+}
+/* 表格行hover效果 */
+table tr:hover td {
+  opacity: 0.9;
+}
+
+/* 分栏区域整体样式 */
+.columns-section {
+  display: flex;
+  gap: 2.5rem; 
+  margin: 3rem auto;
+  max-width: 1050px; 
+  padding: 0 1rem;
+  flex-wrap: wrap; 
+}
+/* 左右分栏通用样式 */
+.column {
+  flex: 1;
+  min-width: 400px; 
+  background-color: var(--light-beige);
+  border-radius: 12px;
+  padding: 1.5rem; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-color);
+}
+/* 分栏标题栏样式 */
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--deep-green); /* 左侧标题栏：深绿 */
+  color: var(--text-light);
+  padding: 1rem 1.2rem; 
+  border-radius: 8px 8px 0 0;
+  margin: -1.5rem -1.5rem 1.5rem -1.5rem; 
+}
+.right-column .column-header {
+  background-color: var(--cool-gray); /* 右侧标题栏：冷灰蓝 */
+  color: var(--text-dark);
+}
+/* 查看更多链接样式 */
+.view-more {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+.right-column .view-more {
+  color: var(--text-dark);
+}
+.view-more:hover {
+  text-decoration: underline;
+  color: var(--light-beige);
+}
+.right-column .view-more:hover {
+  color: var(--deep-green);
+}
+
+/* 左侧案例列表样式 */
+.case-list {
+  list-style: none;
+  padding: 0;
+}
+.case-list li {
+  margin: 1.2rem 0; 
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.case-list li:last-child {
+  border-bottom: none;
+}
+.case-list a {
+  color: var(--deep-green);
+  text-decoration: none;
+  line-height: 1.7;
+  font-size: 1.02rem;
+  transition: color 0.3s ease;
+}
+.case-list a:hover {
+  text-decoration: underline;
+  color: #6f725e;
+}
+.case-date {
+  display: block;
+  text-align: right;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* 右侧空内容样式 */
+.empty-content {
+  padding: 3rem 0; 
+  text-align: center;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+/* 核心：列表样式优化 */
+.check-list {
+  list-style-position: inside;
+  margin: 1.5rem auto; 
+  max-width: 950px; 
+  padding-left: 1rem;
+  text-align: left;
+}
+.check-list li {
+  margin: 1rem 0; 
+  line-height: 1.8;
+  padding-left: 0.5rem; 
+  font-size: 1.02rem;
+}
+/* 子列表样式 */
+.check-list.sub-list {
+  margin-left: 2em; 
+  list-style-type: decimal;
+}
+
+/* 核查工具板块 */
+.tools-section {
+  margin: 3rem auto 2rem;
+  max-width: 950px; 
+}
+.tools-title, .platforms-title {
+  font-size: 1.4rem; 
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 1.8rem 0 1.2rem 0; 
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color); 
+}
+
+/* 核查工具表格样式（复用通用表格渐变色） */
+.check-tool-table.table-1 {
+  width: 85%; 
+}
+.check-tool-table.table-2 {
+  width: 85%; 
+}
+.check-tool-table.table-3 {
+  width: 85%; 
+}
+
+/* 国内辟谣平台 */
+.domestic-platforms {
+  margin: 3rem auto; 
+  max-width: 950px; 
+  padding: 1.5rem; 
+  border-radius: 10px;
+  background-color: var(--light-beige);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* 按钮基础样式 */
+.btn-container {
+  margin: 3.5rem 0 1.5rem 0; 
+  text-align: center;
+}
+.verify-btn {
+  font-size: 1.5rem; 
+  padding: 1.2rem 3rem; 
+  background-color: var(--deep-green);
+  border: none;
+  border-radius: 50px; 
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  color: var(--text-light);
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgba(95, 98, 78, 0.2);
+}
+.verify-btn:hover {
+  background-color: #6f725e;
+  transform: translateY(-3px); 
+  box-shadow: 0 6px 15px rgba(95, 98, 78, 0.3);
+}
+
+/* 页脚样式 */
+footer {
+  text-align:center;
+  padding: 2.5rem 0; 
+  background: var(--deep-green);
+  color: var(--text-light);
+  margin-top: 5rem; 
+  width: 100%;
+  border-radius: 12px 12px 0 0; 
+}
+/* 页脚内容容器 */
+.footer-content {
+  max-width: 1150px; 
+  margin: 0 auto;
+  padding: 0 2rem;
+  line-height: 2; 
+  font-size: 1.02rem;
+}
+/* 页脚超链接样式 */
+.footer-content a {
+  color: var(--cool-gray); 
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-content a:hover {
+  text-decoration: underline;
+  color: var(--light-beige);
+}
+
+/* 补充：标题通用样式优化 */
+h2, h3, h4 {
+  color: var(--text-dark);
+  margin-bottom: 1.2rem;
+  letter-spacing: 1px;
+}
+
+/* 补充：响应式适配小屏布局 */
+@media (max-width: 900px) {
+  .columns-section {
+    gap: 1.5rem;
+  }
+  .column {
+    min-width: 100%; 
+  }
+  .carousel-container {
+    height: 400px; 
+  }
+  .carousel {
+    height: 360px;
+  }
+  table {
+    width: 90%; 
+  }
+  main {
+    padding: 1.5rem; 
+  }
+}
+
+@media (max-width: 576px) {
+  .page-header h1 {
+    font-size: 2rem; 
+  }
+  .carousel-container {
+    height: 300px; 
+  }
+  .carousel {
+    height: 260px;
+  }
+  .verify-btn {
+    font-size: 1.2rem;
+    padding: 1rem 2rem; 
+  }
+}
